@@ -57,12 +57,7 @@ object PingCommand: NexusHandler {
 }
 ```
 
-At this point, the command responds with a simple message like "Hello {server}!" However, there's a challenge: we can't ensure that it's executed within a server context. Not to worry, Nexus has a solution in the form of **middlewares** and **afterwares**, concepts commonly found in many web frameworks.
-
-## Read More
-Learn more about different features discussed here:
-- [**Command Interceptors (middleware, afterware)**](command-interceptors)
-
+At this point, the command responds with a simple message like "Hello {server}!" However, there's a challenge: we can't ensure that it's executed within a server context. Not to worry, Nexus has a solution in the form of **middlewares** and **afterwares**, concepts commonly found in many web frameworks. Read more about this solution in [**Command Interceptors (middleware, afterware)**](command-interceptors).
 
 ## Auto-deferring Commands
 
