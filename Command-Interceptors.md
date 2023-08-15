@@ -66,7 +66,7 @@ Nexus.configuration.interceptors.autoDeferAsEphemeral = true
 >
 > As previously mentioned, you need to manually use deferred responses in commands after enabling this feature. Nexus will not automatically defer command responses. Utilize methods like `event.respondLater()` or `event.respondLaterAsEphemeral()` to handle these cases, or you can enable Nexus to auto-defer for you.
 > 
-> For more details on auto-deferring responses, refer to [Auto-deferring Responses](#-auto-deferring-responses).
+> For more details on auto-deferring responses, refer to [Auto-deferring Responses](auto-deferring-responses).
 
 ## Creating Interceptor Repositories
 
