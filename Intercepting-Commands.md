@@ -1,4 +1,4 @@
-## 💭 Intercepting Commands
+## Intercepting Commands
 
 Command interceptors, like middlewares and afterwares, can be established through two primary approaches:
 
@@ -24,7 +24,7 @@ Middlewares implement the `NexusMiddleware` interface, utilizing the `NexusMiddl
 - `stopIf(boolean, NexusMessage?)`: Stops command execution if the boolean is true, sending a message if provided.
 - `stopIf(Predicate, NexusMessage?)`: Similar to the previous method but accepts a predicate.
 
-#### 💭 Deferred Middleware Responses
+## Deferred Middleware Responses
 
 Nexus introduces two primary methods for deferring responses in middlewares. However, neither method will automatically defer commands. Responsibility for using deferred responses in commands remains with you. Let's explore the two main ways to defer responses in middlewares:
 
