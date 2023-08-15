@@ -22,3 +22,8 @@ You can also read about additional features of Nexus:
 You can read about synchronizing commands to Discord:
 - [**Command Synchronization**](https://github.com/ShindouMihou/Nexus/wiki/Command-Synchronization)
    - [**Error and Completing Handling**](https://github.com/ShindouMihou/Nexus/wiki/Command-Synchronization#error-and-completion-handling)
+
+#
+
+For more additional performance:
+- [**Slash Command Indexing**](https://github.com/ShindouMihou/Nexus/wiki/Slash-Command-Indexing)
