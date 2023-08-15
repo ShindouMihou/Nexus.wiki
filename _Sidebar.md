@@ -16,6 +16,7 @@ You may want to read a specific part of handling command and middleware response
 You can also read about additional features of Nexus:
 - [**Subcommand Routing**](https://github.com/ShindouMihou/Nexus/wiki/Additional-Features#basic-subcommand-routing)
 - [**Option Validation**](https://github.com/ShindouMihou/Nexus/wiki/Additional-Features#option-validation)
+- [**Express Way (shard management)**](https://github.com/ShindouMihou/Nexus/wiki/Nexus-Express-Way)
 
 #
 
