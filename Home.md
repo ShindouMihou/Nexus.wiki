@@ -6,11 +6,10 @@ Nexus is a Javacord framework, written in Kotlin-Java, designed to enable develo
 
 ## 
 
-In this wiki, you'll learn how to set up Nexus on your Discord bot, adding slash commands and other related details. To get started with Burp, we recommend reading the following in chronological (all code samples are written with Kotlin):
-1. [**Installation & Preparing Nexus (TODO)**](TODO)
-2. [**Designing Commands (TODO)**](TODO)
-3. [**Command Interceptors (TODO)**](TODO)
-4. [**Deferred Middleware Responses (TODO)**](TODO)
-5. [**Auto-deferring Responses (TODO)**](TODO)
-6. [**Basic Subcommand Router (TODO)**](TODO)
-6. [**Command Synchronization (TODO)**](TODO)
+In this wiki, you'll learn how to set up Nexus on your Discord bot, including adding slash commands and other related details. To begin your journey with Nexus, we recommend following these sections in order (all code samples are written in Kotlin):
+
+1. [**Installation & Preparing Nexus**](Installing-&-Preparing-Nexus)
+2. [**Designing Commands**](Designing--Commands)
+3. [**Command Interceptors**](Command-Interceptors)
+4. [**Additional Features (Subcommand Router, Option Validation)**](Additional-Features)
+5. [**Command Synchronization**](Command-Synchronization)
