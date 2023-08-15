@@ -1,5 +1,3 @@
-## 🍾 Designing Commands
-
 > **Caution**
 >
 > Before we dive in, when using Nexus, it's advised to avoid employing the `event.interaction.respondLater()` methods provided by Javacord. This is due to the special handling of middleware in Nexus, which necessitates coordination between the command and middleware. Instead, it's recommended to use `event.respondLater()` or `event.respondLaterAsEphemeral()`.
