@@ -1,5 +1,3 @@
-## Intercepting Commands
-
 Command interceptors, like middlewares and afterwares, can be established through two primary approaches:
 
 1. Creating an Interceptor Repository.
