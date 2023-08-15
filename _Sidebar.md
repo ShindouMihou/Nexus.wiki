@@ -1,0 +1,24 @@
+To get started with Nexus, we recommend reading the following in chronological:
+1. [**Installation & Preparing Nexus**](Installing-&-Preparing-Nexus)
+2. [**Designing Commands**](Designing--Commands)
+3. [**Command Interceptors**](Command-Interceptors)
+4. [**Additional Features (Subcommand Router, Option Validation)**](Additional-Features)
+5. [**Command Synchronization**](Command-Synchronization)
+
+#
+
+You may want to read a specific part of handling command and middleware responses:
+- [**Auto-deferring Commands**](https://github.com/ShindouMihou/Nexus/wiki/Designing--Commands#auto-deferring-commands)
+- [**Deferred Middleware Responses**](https://github.com/ShindouMihou/Nexus/wiki/Command-Interceptors#deferred-middleware-responses)
+
+#
+
+You can also read about additional features of Nexus:
+- [**Subcommand Routing**](https://github.com/ShindouMihou/Nexus/wiki/Additional-Features#basic-subcommand-routing)
+- [**Option Validation**](https://github.com/ShindouMihou/Nexus/wiki/Additional-Features#option-validation)
+
+#
+
+You can read about synchronizing commands to Discord:
+- [**Command Synchronization**](https://github.com/ShindouMihou/Nexus/wiki/Command-Synchronization)
+   - [**Error and Completing Handling**](https://github.com/ShindouMihou/Nexus/wiki/Command-Synchronization#error-and-completion-handling)
