@@ -76,9 +76,7 @@ Here's how to implement auto-deferring in commands:
 override fun onEvent(event: NexusCommandEvent) {
     event.autoDefer(ephemeral = true) { 
         // ... imagine a long-running task
-        return@autoDefer NexusMessage.with { 
-            setContent("Hello!")
-        }
+        return@autoDefer NexusMessage.from("Hello")
     }
 }
 ```
