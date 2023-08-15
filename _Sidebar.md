@@ -28,3 +28,4 @@ You can read about synchronizing commands to Discord:
 
 For more additional performance:
 - [**Slash Command Indexing**](https://github.com/ShindouMihou/Nexus/wiki/Slash-Command-Indexing)
+- [**Coroutines**](https://github.com/ShindouMihou/Nexus/wiki/Coroutines)
