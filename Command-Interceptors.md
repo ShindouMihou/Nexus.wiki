@@ -67,3 +67,69 @@ Nexus.configuration.interceptors.autoDeferAsEphemeral = true
 > As previously mentioned, you need to manually use deferred responses in commands after enabling this feature. Nexus will not automatically defer command responses. Utilize methods like `event.respondLater()` or `event.respondLaterAsEphemeral()` to handle these cases, or you can enable Nexus to auto-defer for you.
 > 
 > For more details on auto-deferring responses, refer to [Auto-deferring Responses](#-auto-deferring-responses).
+
+## Creating Interceptor Repositories
+
+An alternative way to establish interceptors is by utilizing a repository approach. To do this, create a class that extends `NexusInterceptorRepository`. This class provides default methods that facilitate the creation of interceptors in a more streamlined manner. Following this method is recommended:
+
+```kotlin
+object SampleInterceptorRepository: NexusInterceptorRepository() {
+    val SERVER_ONLY = "nexus.auth.server"
+    
+    override fun define() {
+        middleware(SERVER_ONLY) { event -> event.stopIf(event.server.isEmpty) }
+    }
+}
+```
+
+Next, you can instruct Nexus to register all the defined interceptors like this:
+
+```kotlin
+NexusCommandInterceptor.addRepository(SampleInterceptorRepository)
+```
+
+The recommended use of repositories helps simplify the process of including middlewares. Here's an example demonstrating how to immediately include a middleware using the defined variable:
+
+```kotlin
+object PingCommand: NexusHandler {
+    val name: String = "ping"
+    val description: String = "Ping, Pong!"
+    val middlewares = NexusCommand.createMiddlewares(SampleInterceptorRepository.SERVER_ONLY)
+
+    override fun onEvent(event: NexusCommandEvent) {
+        val server = event.server.orElseThrow()
+        event.respondNowWith("Hello ${server.name}!")
+    }
+}
+```
+
+Now, this command is guaranteed to execute only when the server is present. But there's more to interceptors – you can add custom properties to commands that interceptors can access using the `@Share` annotation. Here's how you can achieve that:
+
+```kotlin
+object PingCommand: NexusHandler {
+    val name: String = "ping"
+    val description: String = "Ping, Pong!"
+    val middlewares = NexusCommand.createMiddlewares(SampleInterceptorRepository.SERVER_ONLY, SampleInterceptorRepository.DEVELOPER_LOCK)
+    @Share val DEVELOPER_ONLY = false
+
+    override fun onEvent(event: NexusCommandEvent) {
+        val server = event.server.orElseThrow()
+        event.respondNowWith("Hello ${server.name}!")
+    }
+}
+
+object SampleInterceptorRepository: NexusInterceptorRepository() {
+    val SERVER_ONLY = "nexus.auth.server"
+    val DEVELOPER_LOCK = "nexus.auth.developer"
+
+    override fun define() {
+        middleware(SERVER_ONLY) { event -> event.stopIf(event.server.isEmpty) }
+        middleware(DEVELOPER_LOCK) { event -> 
+            val locked = event.command.get("DEVELOPER_ONLY", Boolean::class.java).orElse(false)
+            event.stopIf(locked)
+        }
+    }
+}
+```
+
+In this way, you can create powerful and flexible command structures that interact seamlessly with interceptors.
