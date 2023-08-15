@@ -1,6 +1,6 @@
 Nexus has performance as one of its priorities, therefore, in order to achieve this performance, we perform indexing on the commands, linking the command names, guild (server) identifier (snowflake), and the command identifier (snowflake) together, allowing us to match which handler will handle which event. As such, it is important for us to have an index.
 
-By default, we employ a basic in-memory index that is filled over time. With this basic, in-memory index, we achieve higher performance over time, but if we want to achieve an even higher performance than such, we'll need to employ a persisted index.
+By default, we employ a basic in-memory index that is filled over time. With this basic, in-memory index, we achieve higher performance over time as the framework indexes over time, but if we want to achieve an even higher performance than such, we'll need to employ a persisted index, which does not clear itself after restarts.
 
 ## Index Stores
 
