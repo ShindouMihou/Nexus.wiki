@@ -46,9 +46,7 @@ object PingCommand: NexusHandler {
         // Nexus provides two response options: auto-deferring and manual response.
         // The example here demonstrates auto-deferred responses.
         event.autoDefer(ephemeral = false) {
-            return@autoDefer NexusMessage.with {
-                setContent("Hello ${server.name}")
-            }
+            return@autoDefer NexusMessage.from("Hello ${server.name}")
         }
         
         // Alternatively, you can manually respond like this:
