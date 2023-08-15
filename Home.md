@@ -6,7 +6,7 @@ Nexus is a Javacord framework, written in Kotlin-Java, designed to enable develo
 
 ## 
 
-In this wiki, you'll learn how to set up Nexus on your Discord bot, adding slash commands and other related details. To get started with Burp, we recommend reading the following in chronological:
+In this wiki, you'll learn how to set up Nexus on your Discord bot, adding slash commands and other related details. To get started with Burp, we recommend reading the following in chronological (all code samples are written with Kotlin):
 1. [**Installation & Preparing Nexus (TODO)**](TODO)
 2. [**Designing Commands (TODO)**](TODO)
 3. [**Command Interceptors (TODO)**](TODO)
