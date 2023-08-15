@@ -9,7 +9,7 @@ As commands can pertain to multiple servers, Nexus employs customized handling f
 
 An example of handling synchronization properly would be:
 ```kotlin
-Nexus.getSynchronizer()
+Nexus.synchronizer
     .synchronize()
     .addFinalCompletionListener { println("Successfully migrated all commands to Discord.") }
     .addTaskErrorListener { exception ->
