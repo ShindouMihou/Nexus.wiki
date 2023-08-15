@@ -16,3 +16,6 @@ Nexus offers a simplified approach to option validation, minimizing code duplica
 
 To learn more about utilizing option validation, you can review our example:
 - [Option Validators](https://github.com/ShindouMihou/Nexus/tree/1.0.0-beta/examples/option_validators)
+
+You can also read the original discussion about this:
+- [GitHub Discussion](https://github.com/ShindouMihou/Nexus/discussions/9#discussioncomment-4038022)
