@@ -1,8 +1,8 @@
-Nexus simplifies shard management with Nexus Express Way, a lightweight event manager for Discord shards. This tool empowers Nexus to retrieve shards or perform tasks on specific shards, even before those shards become available. Initially designed for command synchronization, Nexus Express Way enables developers to poll shards, or perform tasks on shards anywhere, with the framework automatically handling shard availability and related tasks.
+Nexus simplifies shard management with Nexus Express Way, a lightweight event manager for Discord shards. This tool empowers Nexus to retrieve shards or perform tasks on specific shards, even before those shards become available. Initially designed for command synchronization, Nexus Express Way enables developers to poll shards or perform tasks on shards anywhere, with the framework automatically handling shard availability and related tasks.
 
 ## Simplified Shard Management
 
-Nexus Express Way isn't solely available for the framework; developers can also leverage it. To explore the API, refer to [`NexusExpress.kt`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/express/NexusExpress.kt). Here's an example of its usage:
+Nexus Express Way isn't solely available for the internal working of the framework; developers can also leverage it. To explore the API, refer to [`NexusExpress.kt`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/express/NexusExpress.kt). Here's an example of its usage:
 
 ```kotlin
 // Broadcast sends the event to all available shards, without waiting for shards that aren't available at the time of execution.
