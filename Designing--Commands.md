@@ -6,7 +6,7 @@
 
 Designing commands within Nexus is straightforward and elegant. However, before we delve into command design, it's essential to grasp some foundational guidelines that Nexus enforces:
 
-1. Commands must have distinct names. If you need to reuse a name, you can modify one of the commands with the `@IdentifiableAs` annotation for indexing purposes. [Read more](slash-command-indexing)
+1. Commands must have distinct names. If you need to reuse a name, you can modify one of the commands with the `@IdentifiableAs` annotation for indexing purposes.
 2. You must implement the `NexusHandler` interface for the command to be recognized by the engine.
 3. Each command must include a name and description field, as Discord requires.
 
