@@ -133,3 +133,11 @@ object SampleInterceptorRepository: NexusInterceptorRepository() {
 ```
 
 In this way, you can create powerful and flexible command structures that interact seamlessly with interceptors.
+
+## Global interceptors
+
+You can add interceptors (middleware, afterware) to all commands using the `addGlobalMiddlewares` and `addGlobalAfterwares` methods in Nexus, for example, if we want to add the `SERVER_ONLY` middleware, then we can add the following line:
+```kotlin
+Nexus.addGlobalMiddlewares(SampleInterceptorRepository.SERVER_ONLY)
+```
+Global interceptors are executed first before the local interceptors (the ones added by the command), for example, if we have a command that has the `DEVELOPER_ONLY` middleware and a global middleware of `SERVER_ONLY`, the execution of the middleware would be as follows: `SERVER_ONLY -> DEVELOPER_ONLY`
