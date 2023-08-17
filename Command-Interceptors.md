@@ -150,4 +150,16 @@ You create afterwares in a similar manner to middleware:
 ```kotlin
 NexusCommandInterceptor.addAfterware("nexus.log") { event -> println("Command ${event.command.name} was ran by ${event.user.discriminatedName}") }
 ```
-You can then use them in a similar manner to middleware.
+You can then use them in a similar manner to middleware:
+```kotlin
+object PingCommand: NexusHandler {
+    val name: String = "ping"
+    val description: String = "Ping, Pong!"
+    val afterwares = NexusCommand.createAfterwares("nexus.log")
+
+    override fun onEvent(event: NexusCommandEvent) {
+        val server = event.server.orElseThrow()
+        event.respondNowWith("Hello ${server.name}!")
+    }
+}
+```
