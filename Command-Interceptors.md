@@ -31,7 +31,7 @@ Nexus introduces two primary methods for deferring responses in middlewares. How
 You can manually defer middlewares by utilizing `defer` or `deferEphemeral`, followed by a response such as `stop(NexusMessage)`. Here's an example of a middleware that defers:
 
 ```kotlin
-NexusInterceptor.middleware { event -> 
+NexusCommandInterceptor.middleware { event -> 
     event.deferEphemeral().join()
     event.stop(NexusMessage.from("I have deferred the response!"))
 }
@@ -141,3 +141,13 @@ You can add interceptors (middleware, afterware) to all commands using the `addG
 Nexus.addGlobalMiddlewares(SampleInterceptorRepository.SERVER_ONLY)
 ```
 Global interceptors are executed first before the local interceptors (the ones added by the command), for example, if we have a command that has the `DEVELOPER_ONLY` middleware and a global middleware of `SERVER_ONLY`, the execution of the middleware would be as follows: `SERVER_ONLY -> DEVELOPER_ONLY`
+
+## Afterwares
+
+Afterwares, similar to middleware, is an interceptor that is executed at the "end of the command", although, in recent versions, this was changed to run in parallel to the command execution. Afterwares tend to be used for logic such as logging, analytics, and other kind that do not affect the state of the command. An important thing to note is that, in afterwares, **the event may or may not have been responded yet**.
+
+You create afterwares in a similar manner to middleware:
+```kotlin
+NexusCommandInterceptor.addAfterware("nexus.log") { event -> println("Command ${event.command.name} was ran by ${event.user.discriminatedName}") }
+```
+You can then use them in a similar manner to middleware.
