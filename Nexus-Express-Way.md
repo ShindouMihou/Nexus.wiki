@@ -25,7 +25,7 @@ event.addStatusChangeListener { event: NexusExpressEvent, oldStatus: NexusExpres
 }
 ```
 
-You can also cancel a non-running queue. This requires the queue to be in `WAITING` state, which can be tricky to catch, as all events execute immediately if the shard is already available,  which in later stages of the bot, the shard should already be available. To cancel an event that's still in `WAITING` state, you can use the `.cancel()` method:
+You can also cancel a non-running event. This requires the event to be in `WAITING` state, which can be tricky to catch, as all events execute immediately if the shard is already available,  which in later stages of the bot, the shard should already be available. To cancel an event that's still in `WAITING` state, you can use the `.cancel()` method:
 
 ```kotlin
 val event = Nexus.express.queue(shard = 0) { shard -> ... }
