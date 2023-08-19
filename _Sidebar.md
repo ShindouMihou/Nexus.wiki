@@ -36,3 +36,4 @@ For more additional performance:
 
 Additional configurations:
 - [**Logging**](https://github.com/ShindouMihou/Nexus/wiki/Logging)
+
