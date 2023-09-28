@@ -108,7 +108,7 @@ object PingCommand: NexusHandler {
     }
 }
 
-object SampleInterceptorRepository: NexusInterceptorRepository() {
+object SampleInterceptorRepository {
     val SERVER_ONLY = Nexus.interceptors.middleware("nexus.auth.server") { event -> event.stopIf(event.server.isEmpty) }
     val DEVELOPER_LOCK = Nexus.interceptors.middleware("nexus.auth.developer") { event -> 
             val locked = event.command.get("DEVELOPER_ONLY", Boolean::class.java).orElse(false)
