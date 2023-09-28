@@ -2,7 +2,7 @@ Nexus simplifies shard management with Nexus Express Way, a lightweight event ma
 
 ## Simplified Shard Management
 
-Nexus Express Way isn't solely available for the internal working of the framework; developers can also leverage it. To explore the API, refer to [`NexusExpress.kt`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/express/NexusExpress.kt). Here's an example of its usage:
+Nexus Express Way isn't solely available for the internal working of the framework; developers can also leverage it. To explore the API, refer to [`NexusExpress.kt`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/express/NexusExpress.kt). Here's an example of its usage:
 
 ```kotlin
 // Broadcast sends the event to all available shards, without waiting for shards that aren't available at the time of execution.
@@ -38,4 +38,4 @@ Nexus Express Way is designed to operate three threads (or coroutines, if you've
 
 It's important to understand that all events are asynchronous, which may involve the use of a thread or coroutine. However, by default, Nexus utilizes its thread pool. For Kotlin users, switching the framework's internal launcher to coroutines is recommended, as it reduces costs. Generally, there is minimal performance difference when using Express Way, as once the shard becomes available, all events are processed immediately without passing through a queue.
 
-For further insights, you can explore [`NexusExpressCore.kt`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/express/core/NexusExpressCore.kt) to learn more about the internal code of [`NexusExpress`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/express/core/NexusExpressCore.kt).
+For further insights, you can explore [`NexusExpressCore.kt`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/express/core/NexusExpressCore.kt) to learn more about the internal code of [`NexusExpress`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/express/core/NexusExpressCore.kt).
