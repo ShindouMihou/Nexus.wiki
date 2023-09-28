@@ -30,7 +30,7 @@ You can read about synchronizing commands to Discord:
 #
 
 For more additional performance:
-- [**Application Command Indexing**](https://github.com/ShindouMihou/Nexus/wiki/Slash-Command-Indexing)
+- [**Application Command Indexing**](https://github.com/ShindouMihou/Nexus/wiki/Application-Command-Indexing)
 - [**Coroutines**](https://github.com/ShindouMihou/Nexus/wiki/Coroutines)
 
 #
