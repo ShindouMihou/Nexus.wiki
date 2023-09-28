@@ -19,4 +19,4 @@ Nexus.synchronizer
 ```
 
 To gain a deeper understanding of how the synchronizer can be used for various tasks, refer to our example:
-- [Command Synchronization](https://github.com/ShindouMihou/Nexus/tree/1.0.0-beta/examples/synchronization)
+- [Command Synchronization](https://github.com/ShindouMihou/Nexus/tree/master/examples/synchronization)
