@@ -3,7 +3,8 @@ To get started with Nexus, we recommend reading the following in chronological:
 2. [**Designing Commands**](Designing--Commands)
 3. [**Command Interceptors**](Command-Interceptors)
 4. [**Additional Features (Subcommand Router, Option Validation)**](Additional-Features)
-5. [**Command Synchronization**](Command-Synchronization)
+5. [**Context Menus**](Context-Menus)
+6. [**Command Synchronization**](Command-Synchronization)
 
 #
 
