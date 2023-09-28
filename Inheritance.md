@@ -38,4 +38,4 @@ For a further look at the implementation or to explore the details of the pull r
 
 > **Note!**
 > 
-> Inheritance only works one-nest deep, which means that the parent itself does not support inheritance, which is why we recommend using a parent object instead.
+> Inheritance only works one-nest deep, which means that the parent itself does not support inheritance, which is why we recommend using a parent object instead, although Inheritance does support extending superclasses (e.g. abstract classes), so you can use that to your advantage.
