@@ -3,15 +3,15 @@ Command interceptors, like middlewares and afterwares, can be established throug
 1. Creating an Interceptor Repository.
 2. Directly Registering Interceptors within the Framework.
 
-Let's start by examining the second approach. Nexus aggregates all interceptors within a global container accessible by name. All interceptors are stored within `NexusCommandInterceptor`. You can add them using the following methods:
+Let's start by examining the second approach. Nexus aggregates all interceptors within a global container accessible by name. All interceptors are stored within `Nexus.interceptors`. You can add them using the following methods:
 
 ```kotlin
 // Example One: Reducing code duplication
-NexusCommandInterceptor.addMiddleware("nexus.auth.server") { event -> event.stopIf(event.server.isEmpty) }
+Nexus.interceptors.middleware("nexus.auth.server") { event -> event.stopIf(event.server.isEmpty) }
 
 // Example Two: Creating quick middlewares (not recommended)
 // This uses UUID as a namespace instead of a user-defined one.
-NexusCommandInterceptor.middleware { event -> event.stopIf(event.server.isEmpty) }
+Nexus.interceptors.middleware { event -> event.stopIf(event.server.isEmpty) }
 ```
 
 Middlewares implement the `NexusMiddleware` interface, utilizing the `NexusMiddlewareEvent`, which contains more methods compared to the traditional `NexusCommandEvent`:
@@ -31,7 +31,7 @@ Nexus introduces two primary methods for deferring responses in middlewares. How
 You can manually defer middlewares by utilizing `defer` or `deferEphemeral`, followed by a response such as `stop(NexusMessage)`. Here's an example of a middleware that defers:
 
 ```kotlin
-NexusCommandInterceptor.middleware { event -> 
+Nexus.interceptors.middleware { event -> 
     event.deferEphemeral().join()
     event.stop(NexusMessage.from("I have deferred the response!"))
 }
@@ -48,7 +48,7 @@ Nexus.configuration.interceptors.autoDeferMiddlewareResponses = true
 Once enabled, middleware responses will automatically defer if their execution time exceeds 2.5 seconds, like this:
 
 ```kotlin
-NexusInterceptor.middleware { event -> 
+Nexus.interceptors.middleware { event -> 
     Thread.sleep(3000)
     event.stop(NexusMessage.from("I have deferred the response!"))
 }
@@ -70,25 +70,15 @@ Nexus.configuration.interceptors.autoDeferAsEphemeral = true
 
 ## Creating Interceptor Repositories
 
-An alternative way to establish interceptors is by utilizing a repository approach. To do this, create a class that extends `NexusInterceptorRepository`. This class provides default methods that facilitate the creation of interceptors in a more streamlined manner. Following this method is recommended:
+An alternative way to establish interceptors is by utilizing a repository approach.
 
 ```kotlin
-object SampleInterceptorRepository: NexusInterceptorRepository() {
-    val SERVER_ONLY = "nexus.auth.server"
-    
-    override fun define() {
-        middleware(SERVER_ONLY) { event -> event.stopIf(event.server.isEmpty) }
-    }
+object SampleInterceptorRepository {
+    val SERVER_ONLY = Nexus.interceptors.middleware("nexus.auth.server") { event -> event.stopIf(event.server.isEmpty) }
 }
 ```
 
-Next, you can instruct Nexus to register all the defined interceptors like this:
-
-```kotlin
-NexusCommandInterceptor.addRepository(SampleInterceptorRepository)
-```
-
-The recommended use of repositories helps simplify the process of including middlewares. Here's an example demonstrating how to immediately include a middleware using the defined variable:
+The recommended use of repositories helps simplify the process of including middleware. Here's an example demonstrating how to immediately include a middleware using the defined variable:
 
 ```kotlin
 object PingCommand: NexusHandler {
@@ -119,16 +109,11 @@ object PingCommand: NexusHandler {
 }
 
 object SampleInterceptorRepository: NexusInterceptorRepository() {
-    val SERVER_ONLY = "nexus.auth.server"
-    val DEVELOPER_LOCK = "nexus.auth.developer"
-
-    override fun define() {
-        middleware(SERVER_ONLY) { event -> event.stopIf(event.server.isEmpty) }
-        middleware(DEVELOPER_LOCK) { event -> 
+    val SERVER_ONLY = Nexus.interceptors.middleware("nexus.auth.server") { event -> event.stopIf(event.server.isEmpty) }
+    val DEVELOPER_LOCK = Nexus.interceptors.middleware("nexus.auth.developer") { event -> 
             val locked = event.command.get("DEVELOPER_ONLY", Boolean::class.java).orElse(false)
             event.stopIf(locked)
         }
-    }
 }
 ```
 
@@ -148,7 +133,7 @@ Afterwares, similar to middleware, is an interceptor that is executed at the "en
 
 You create afterwares in a similar manner to middleware:
 ```kotlin
-NexusCommandInterceptor.addAfterware("nexus.log") { event -> println("Command ${event.command.name} was ran by ${event.user.discriminatedName}") }
+Nexus.interceptors.addAfterware("nexus.log") { event -> println("Command ${event.command.name} was ran by ${event.user.discriminatedName}") }
 ```
 You can then use them in a similar manner to middleware:
 ```kotlin
@@ -160,6 +145,33 @@ object PingCommand: NexusHandler {
     override fun onEvent(event: NexusCommandEvent) {
         val server = event.server.orElseThrow()
         event.respondNowWith("Hello ${server.name}!")
+    }
+}
+```
+
+Note that the above only works with successful dispatches. To listen to when a command failed to dispatch (e.g. when a middleware rejected the execution of the command), you can override the `onFailedDispatch` method:
+```kotlin
+object Log: NexusAfterware {
+    override fun onAfterCommandExecution(event: NexusCommandEvent) {
+        println("Command dispatched.")
+    }
+
+    override fun onFailedDispatch(event: NexusCommandEvent) {
+        println("Command failed to dispatch.")
+    }
+}
+```
+
+You can also identify which middleware blocked the dispatching of the command:
+```kotlin
+object Log: NexusAfterware {
+    override fun onAfterCommandExecution(event: NexusCommandEvent) {
+        println("Command dispatched.")
+    }
+
+    override fun onFailedDispatch(event: NexusCommandEvent) {
+        val middleware = event[NexusAfterware.BLOCKING_MIDDLEWARE_KEY] as String
+        println("Command failed to dispatch because of $middleware")
     }
 }
 ```
