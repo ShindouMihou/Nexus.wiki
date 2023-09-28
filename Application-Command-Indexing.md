@@ -9,7 +9,7 @@ Nexus recently introduced modularity to index stores, enabling developers to cre
 data class NexusMetaIndex(val command: String, val applicationCommandId: Long, val server: Long?)
 ```
 
-To craft your own index store, you need to implement the [`IndexStore`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/core/managers/indexes/IndexStore.kt) interface. Refer to our implementation of [`InMemoryIndexStore`](https://github.com/ShindouMihou/Nexus/blob/1.0.0-beta/src/main/java/pw/mihou/nexus/core/managers/indexes/defaults/InMemoryIndexStore.kt) as an example. Once your index store is ready, instruct Nexus to utilize it with the following line:
+To craft your own index store, you need to implement the [`IndexStore`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/core/managers/indexes/IndexStore.kt) interface. Refer to our implementation of [`InMemoryIndexStore`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/core/managers/indexes/defaults/InMemoryIndexStore.kt) as an example. Once your index store is ready, instruct Nexus to utilize it with the following line:
 ```kotlin
 Nexus.commandManager.indexStore = <your index store>
 ```
