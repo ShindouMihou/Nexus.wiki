@@ -29,3 +29,6 @@ Nexus.contextMenus(TestUserContextMenu, TestMessageContextMenu)
 ```
 
 After adding the context menus to the registry, everything should work (naturally, after synchronizing them using the same method in [`Command Synchronization`](https://github.com/ShindouMihou/Nexus/wiki/Command-Synchronization)).
+
+For more information about what properties to override, refer to:
+- [`NexusContextMenu.kt`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/features/contexts/NexusContextMenu.kt)
