@@ -58,7 +58,7 @@ object PingCommand: NexusHandler {
 At this point, the command responds with a simple message like "Hello {server}!" However, there's a challenge: we can't ensure that it's executed within a server context. Not to worry, Nexus has a solution in the form of **middlewares** and **afterwares**, concepts commonly found in many web frameworks. Read more about this solution in [**Command Interceptors (middleware, afterware)**](command-interceptors).
 
 For more information about what properties to override, refer to:
-• [`NexusCommandCore.java`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/features/command/core/NexusCommandCore.java)
+- [`NexusCommandCore.java`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/features/command/core/NexusCommandCore.java)
 
 ## Auto-deferring Commands
 
