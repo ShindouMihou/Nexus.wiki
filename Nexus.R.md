@@ -53,6 +53,10 @@ fun onEvent(event: NexusCommandEvent) {
 
 With that, the entire command is ready to go and you can simply execute the command and it should render the following message:
 
+<div align="center">
+
 ![Rendered Message Example](https://github.com/ShindouMihou/Nexus/assets/69381903/48d8cbad-3e4c-44db-b0a8-d67cecf7c73b)
+
+</div>
 
 But that's pretty simple though, how about we go even further and dive into reactivity and buttons?
