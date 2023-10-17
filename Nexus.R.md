@@ -14,7 +14,7 @@ React Native + Svelte for Discord Bots. Nexus.R (React) is a Kotlin-only feature
 ## Use-cases
 Nexus.R is best to use when you want the following:
 1. **Incredible Developer Experience**: Nexus.R is incredibly simple and powerful, allowing you to do many things easily with ease.
-[2. **Simple Reactivity**: Paginations, and things that do button pagination are best powered by `Nexus.R`, in fact, here's [an example of a simple pagination system written with Nexus.R](https://github.com/ShindouMihou/Nexus/pull/19#issuecomment-1763620856).
+2. **Simple Reactivity**: Paginations, and things that do button pagination are best powered by `Nexus.R`, in fact, here's [an example of a simple pagination system written with Nexus.R](https://github.com/ShindouMihou/Nexus/pull/19#issuecomment-1763620856).
 
 ## Learn by Code
 Nexus.R is simple enough for most developers that you can simply read the code and you'll understand it. If you prefer to learn by reading examples, we recommend reading the [examples](https://github.com/ShindouMihou/Nexus/tree/master/examples/nexus.r).
