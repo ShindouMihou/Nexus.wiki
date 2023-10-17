@@ -60,3 +60,88 @@ With that, the entire command is ready to go and you can simply execute the comm
 </div>
 
 But that's pretty simple though, how about we go even further and dive into reactivity and buttons?
+
+### Reactivity
+
+Nexus.R can help you build incredibly reactive bots, and one way that it does this is by supporting its own state mechanism. For those familiar with web development i.e. Svelte or React, this will click with you easily, but for those who didn't, states are basically properties that can signal things when the value has changed, in this case, Nexus.R listens to changes in the value to re-render the message (with a debounce of `React.debounceMillis`, by default 25 milliseconds, to ensure any other states changed in that time is also batched to prevent unnecessary re-renders).
+
+You can create states in Nexus.R by creating a `writable` and there are two ways to go about this:
+1. Use the `writable` method inside the `R` scope (includes a subscription that re-renders the message whenever the state changes).
+2. Create a new `React.Writable` using the `React.Writable` constructor (doesn't re-render the message unless you add the subscription needed).
+
+We'll be showing both ways in this guide and how we can allow re-rendering in the second way. But to begin, how about we expand our original example and include a button that increments a number every click, the traditional example of reactivity?
+
+```kotlin
+fun onEvent(event: NexusCommandEvent) {
+    event.R {
+        var clicks by writable(0)
+        render {
+            Embed {
+                Title("Rendered with Nexus.R")
+                SpacedBody(
+                    p("This message was rendered with Nexus.R."),
+                    p("The button has been clicked ") + bold("$clicks times.")
+                )
+                Color(java.awt.Color.YELLOW)
+                Timestamp(Instant.now())
+            }
+            Button(label = "Click me!") {
+                it.buttonInteraction.acknowledge()
+                clicks += 1
+            }
+        }
+    }
+}
+```
+
+In the above example, we can see three new things:
+1. `clicks` variable that is delegated to `writable(0)` using the `by` operator of Kotlin.
+2. a new `p` text that shows us how many clicks were made.
+3. a `Button` that increments `clicks` by one for each click made.
+
+As we can see from the example, we define states by using the `writable(initialValue)` method that is only available in the `R` scope. The method itself simply creates a new `React.Writable` using its public constructor and then uses the `expand(Writable)` function inside the `R` scope to add the subscription needed to re-render.
+
+In order to understand this though, we have to understand the internal working of a `Writable`. Simply, a `Writable` is basically an `AtomicReference` but with the setter also executing **subscriptions** asynchronously. A **Subscription** is simply a listener that is waiting to be executed whenever the value of the `Writable` changes. That's the simplest way to explain a `Writable` and you can see this when you exit out of delegation where you'll see methods such as `get`, `set`, `getAndUpdate` and `subscribe`.
+
+This is also important to know as there is a limitation in delegated `Writable` and that is that we cannot pass them to other functions outside of our `R` scope simply because for several reasons:
+1. Kotlin doesn't support mutable function arguments.
+2. Delegated properties passes the value they get from `getValue` which means we don't get the `Writable` instance.
+
+To know how to resolve this, it's recommended to simply read the code example which shows everything in as much detail as possible:
+- [PassingState.kt](https://github.com/ShindouMihou/Nexus/blob/master/examples/nexus.r/%5B1%5D_passing_state/PassingState.kt)
+
+Anyhow, we've derailed a bit, going back, to create a state, you simply create a `Writable` but there is also two ways that you can do so and that is by creating a variable with the value of a `Writable` or by using Kotlin's delegation.
+
+**Kotlin's Delegation**
+```kotlin
+var clicks by writable(0)
+
+clicks = 1 // 1
+clicks += 1 // 2
+
+println(1 + clicks) // 3
+```
+
+**Variable with a Writable value**
+```kotlin
+val clicks = writable(0)
+
+clicks.set(1) // 1
+clicks.getAndUpdate { it + 1 } // 2
+
+println(1 + clicks.get()) // 3
+```
+
+What's the difference between the two? In the first way, we use Kotlin's delegation method which means that we get to use the native `setter` and `getter` operators as the delegation overrides the `set()` and `get()` of the property while the second way is basically just a `Writable` instance and nothing more than that.
+
+As mentioned earlier, we cannot pass the delegated one easily due to Kotlin restrictions, therefore, generally, when you need to pass a state from one to another and still have the native `setter` and `getter` operators, you have to create the `Writable` first then another variable that delegates to that.
+
+```kotlin
+val clicksDelegate = writable(0)
+var clicks by clicksDelegate
+
+fun increment(clicksDelegate: React.Writable<Int>) {
+   var clicks by clicksDelegate
+   clicks++
+}
+```
