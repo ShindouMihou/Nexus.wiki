@@ -114,7 +114,7 @@ This is also important to know as there is a limitation in delegated `Writable` 
 2. Delegated properties passes the value they get from `getValue` which means we don't get the `Writable` instance.
 
 To know how to resolve this, it's recommended to simply read the code example which shows everything in as much detail as possible:
-- [PassingState.kt](https://github.com/ShindouMihou/Nexus/blob/master/examples/nexus.r/%5B1%5D_passing_state/PassingState.kt)
+- [`PassingState.kt`](https://github.com/ShindouMihou/Nexus/blob/master/examples/nexus.r/%5B1%5D_passing_state/PassingState.kt)
 
 Anyhow, we've derailed a bit, going back, to create a state, you simply create a `Writable` but there is also two ways that you can do so and that is by creating a variable with the value of a `Writable` or by using Kotlin's delegation.
 
@@ -191,3 +191,12 @@ fun onEvent(event: NexusCommandEvent) {
 As we can see, we are applying the rule of how to pass state to another function and also applying the rule of not creating a state inside `render` itself (which is where Components are called). As `render` itself has a parameter that is a receiver function of `React.Component`, that means we can simply access any extension function or function under `React.Component` and that becomes the way how we build components.
 
 You can then use the component on message commands, User private message or anywhere that Nexus.R can be used and it'll render the same way as any other.
+
+### Data Fetching
+
+Nexus.R provides two methods that can be used to render things:
+1. `onInitialRender`: calls the task on the very first time the message is rendered (this is executed before `render` itself)
+2. `onRender`: calls the task on the first time and every succeeding renders (this is executed before `render` itself).
+
+Additionally, you can also simply execute functions under the `R` scope which happens to just be a function. To understand more about the three ways, simply read the example itself which best demonstrates this topic.
+- [`DataFetching.kt`](https://github.com/ShindouMihou/Nexus/blob/master/examples/nexus.r/%5B3%5D_data_fetching/DataFetching.kt)
