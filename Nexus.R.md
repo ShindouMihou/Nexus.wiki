@@ -94,6 +94,12 @@ fun onEvent(event: NexusCommandEvent) {
 }
 ```
 
+<div align="center">
+
+https://github.com/ShindouMihou/Nexus/assets/69381903/a6b9ecb7-33c7-448e-814f-6e4c83ace1df
+
+</div>
+
 In the above example, we can see three new things:
 1. `clicks` variable that is delegated to `writable(0)` using the `by` operator of Kotlin.
 2. a new `p` text that shows us how many clicks were made.
