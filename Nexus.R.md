@@ -22,7 +22,7 @@ To expand upon the above statement, it's important to acknowledge that Nexus.R b
 
 According to our testing though, Nexus.R doesn't impact a lot as the code is designed enough that it doesn't create enough objects that it slows down things, in fact, most rendering completes in about 1-10 milliseconds and that's very tiny. Now that we know such fact, if you still want to use Nexus.R to favor better developer experience, then let's start reading!
 
-### Rendering with Nexus.R
+## Rendering with Nexus.R
 
 Nexus.R supports practically everything where you can create a message whether it'd be an Interaction, a User, a Text Channel or anything that can be messaged. In this example, we'll be looking at things more towards Slash Commands, but you can read the examples to see how it'd look for other methods.
 
@@ -61,7 +61,7 @@ With that, the entire command is ready to go and you can simply execute the comm
 
 But that's pretty simple though, how about we go even further and dive into reactivity and buttons?
 
-### Reactivity
+## Reactivity
 
 Nexus.R can help you build incredibly reactive bots, and one way that it does this is by supporting its own state mechanism. For those familiar with web development i.e. Svelte or React, this will click with you easily, but for those who didn't, states are basically properties that can signal things when the value has changed, in this case, Nexus.R listens to changes in the value to re-render the message (with a debounce of `React.debounceMillis`, by default 25 milliseconds, to ensure any other states changed in that time is also batched to prevent unnecessary re-renders).
 
@@ -154,7 +154,7 @@ fun increment(clicksDelegate: React.Writable<Int>) {
 
 Now that we understand the fundamentals of `state` in Nexus.R, there is still something that one has to know and that is **never create a state inside `render`** and that is primarily because `render` function is called every time a state changes, therefore, any re-rendering will effectively delete that state. This is important to know as we proceed to our next topic, **Components**.
 
-### Components
+## Components
 
 Having reusable code is always an important key factor to any program, and this also applies to Discord bots, as such, knowing how to create  components in `Nexus.R` is equally as important. To build components in Nexus.R, you simply create an [`extension function`](https://kotlinlang.org/docs/extensions.html) over `React.Component` and start rendering what you like. Do note that as this is a function,  the rule of how to pass state over to functions is applied and also the rule of **never create a state inside `render`**.
 
@@ -192,7 +192,7 @@ As we can see, we are applying the rule of how to pass state to another function
 
 You can then use the component on message commands, User private message or anywhere that Nexus.R can be used and it'll render the same way as any other.
 
-### Data Fetching
+## Data Fetching
 
 Nexus.R provides two methods that can be used to render things:
 1. `onInitialRender`: calls the task on the very first time the message is rendered (this is executed before `render` itself)
