@@ -140,7 +140,7 @@ println(1 + clicks.get()) // 3
 
 What's the difference between the two? In the first way, we use Kotlin's delegation method which means that we get to use the native `setter` and `getter` operators as the delegation overrides the `set()` and `get()` of the property while the second way is basically just a `Writable` instance and nothing more than that.
 
-As mentioned earlier, we cannot pass the delegated one easily due to Kotlin restrictions, therefore, generally, when you need to pass a state from one to another and still have the native `setter` and `getter` operators, you have to create the `Writable` first then another variable that delegates to that.
+As mentioned earlier, we cannot pass the delegated one easily due to Kotlin restrictions, therefore, generally, when you need to pass a state from one to another and still have the native `setter` and `getter` operators, you have to create the `Writable` first then another variable that delegates to that. As an example, how about we have an `increment` function that increments the `clicks` state?
 
 ```kotlin
 val clicksDelegate = writable(0)
@@ -151,3 +151,43 @@ fun increment(clicksDelegate: React.Writable<Int>) {
    clicks++
 }
 ```
+
+Now that we understand the fundamentals of `state` in Nexus.R, there is still something that one has to know and that is **never create a state inside `render`** and that is primarily because `render` function is called every time a state changes, therefore, any re-rendering will effectively delete that state. This is important to know as we proceed to our next topic, **Components**.
+
+### Components
+
+Having reusable code is always an important key factor to any program, and this also applies to Discord bots, as such, knowing how to create  components in `Nexus.R` is equally as important. To build components in Nexus.R, you simply create an [`extension function`](https://kotlinlang.org/docs/extensions.html) over `React.Component` and start rendering what you like. Do note that as this is a function,  the rule of how to pass state over to functions is applied and also the rule of **never create a state inside `render`**.
+
+As an example, how about we make our previous example into a component?
+```kotlin
+fun React.Component.ClickMe(clicksDelegate: React.Writable<Int>) {
+    var clicks by clicksDelegate
+    
+    Embed {
+        Title("Rendered with Nexus.R")
+        SpacedBody(
+            p("This message was rendered with Nexus.R."),
+            p("The button has been clicked ") + bold("$clicks times.")
+        )
+        Color(java.awt.Color.YELLOW)
+        Timestamp(Instant.now())
+    }
+    Button(label = "Click me!") {
+        it.buttonInteraction.acknowledge()
+        clicks += 1
+    }
+}
+
+fun onEvent(event: NexusCommandEvent) {
+    event.R {
+        val clicksDelegate = writable(0)
+        render {
+            ClickMe(clicksDelegate)
+        }
+    }
+}
+```
+
+As we can see, we are applying the rule of how to pass state to another function and also applying the rule of not creating a state inside `render` itself (which is where Components are called). As `render` itself has a parameter that is a receiver function of `React.Component`, that means we can simply access any extension function or function under `React.Component` and that becomes the way how we build components.
+
+You can then use the component on message commands, User private message or anywhere that Nexus.R can be used and it'll render the same way as any other.
