@@ -137,6 +137,15 @@ println(1 + clicks) // 3
 ```kotlin
 val clicks = writable(0)
 
+// Primitives such as numerical types, lists and strings have these operator overloads
+// to help you make things feel native.
+clicks = 1 // 1
+clicks += 1 // 2
+
+println(1 + clicks.get()) // 3
+
+// Pre-operator overloads, this is still how you should do it when you have a type 
+// that isn't supported with operator overloading.
 clicks.set(1) // 1
 clicks.getAndUpdate { it + 1 } // 2
 
@@ -151,8 +160,7 @@ As mentioned earlier, we cannot pass the delegated one easily due to Kotlin rest
 val clicksDelegate = writable(0)
 var clicks by clicksDelegate
 
-fun increment(clicksDelegate: React.Writable<Int>) {
-   var clicks by clicksDelegate
+fun increment(clicks: React.Writable<Int>) {
    clicks++
 }
 ```
