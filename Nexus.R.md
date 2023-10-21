@@ -112,7 +112,7 @@ In the above example, we can see three new things:
 
 As we can see from the example, we define states by using the `writable(initialValue)` method that is only available in the `R` scope. The method itself simply creates a new `React.Writable` using its public constructor and then uses the `expand(Writable)` function inside the `R` scope to add the subscription needed to re-render.
 
-In order to understand this though, we have to understand the internal working of a `Writable`. Simply, a `Writable` is basically an `AtomicReference` but with the setter also executing **subscriptions** asynchronously. A **Subscription** is simply a listener that is waiting to be executed whenever the value of the `Writable` changes. That's the simplest way to explain a `Writable` and you can see this when you exit out of delegation where you'll see methods such as `get`, `set`, `getAndUpdate` and `subscribe`.
+In order to understand this though, we have to understand the internal working of a `Writable`. Simply, a `Writable` is basically an `AtomicReference` but with the setter also executing **subscriptions** asynchronously. A **Subscription** is simply a listener that is waiting to be executed whenever the value of the `Writable` changes. That's the simplest way to explain a `Writable` and you can see this when you exit out of delegation where you'll see methods such as `get`, `set`, `update` and `subscribe`.
 
 This is also important to know as there is a limitation in delegated `Writable` and that is that we cannot pass them to other functions outside of our `R` scope simply because for several reasons:
 1. Kotlin doesn't support mutable function arguments.
@@ -147,7 +147,7 @@ println(1 + clicks.get()) // 3
 // Pre-operator overloads, this is still how you should do it when you have a type 
 // that isn't supported with operator overloading.
 clicks.set(1) // 1
-clicks.getAndUpdate { it + 1 } // 2
+clicks.update { it + 1 } // 2
 
 println(1 + clicks.get()) // 3
 ```
