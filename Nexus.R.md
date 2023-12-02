@@ -139,7 +139,7 @@ val clicks = writable(0)
 
 // Primitives such as numerical types, lists and strings have these operator overloads
 // to help you make things feel native.
-clicks.set(1) // 1
+clicks set 1 // 1
 clicks += 1 // 2
 
 println(1 + clicks.get()) // 3
