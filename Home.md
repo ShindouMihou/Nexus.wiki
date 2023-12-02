@@ -17,3 +17,4 @@ In this wiki, you'll learn how to set up Nexus on your Discord bot, including ad
 4. [**Additional Features (Subcommand Router, Option Validation)**](Additional-Features)
 5. [**Context Menus**](Context-Menus)
 6. [**Command Synchronization**](Command-Synchronization)
+7. [**Nexus.R**](Nexus.R)
