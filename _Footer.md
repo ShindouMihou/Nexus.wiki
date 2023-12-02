@@ -1,1 +1,1 @@
-All information in this wiki was written during [`v1.0.0`](https://github.com/ShindouMihou/Nexus/releases/tag/v1.0.0), we recommend updating to that version if you are below, or creating an issue in GitHub, updating the wiki if the current information is missing, outdated or lacking.
+All information in this wiki was written during [`v1.1.0`](https://github.com/ShindouMihou/Nexus/releases/tag/v1.1.0), we recommend updating to that version if you are below, or creating an issue in GitHub, updating the wiki if the current information is missing, outdated or lacking.
