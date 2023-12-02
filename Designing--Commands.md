@@ -60,6 +60,10 @@ At this point, the command responds with a simple message like "Hello {server}!"
 For more information about what properties to override, refer to:
 - [`NexusCommandCore.java`](https://github.com/ShindouMihou/Nexus/blob/master/src/main/java/pw/mihou/nexus/features/command/core/NexusCommandCore.java)
 
+## Reactivity for Kotlin
+
+In addition to the above-shown methods, Kotlin developers can enjoy a greater developer-experience in developing reactive, or highly-interactive bots using our newest rendering mechanism: [Nexus.R](https://github.com/ShindouMihou/Nexus/wiki/Nexus.R). We recommend using it for developers who are more familiar with web development.
+
 ## Auto-deferring Commands
 
 Nexus introduces support for auto-deferring responses in both middlewares and commands. However, it's important to understand the context of slash commands in Nexus, specifically the three-second response requirement before deferring. There are two primary aspects within Nexus that can potentially impact this three-second requirement:
