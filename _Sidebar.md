@@ -5,6 +5,7 @@ To get started with Nexus, we recommend reading the following in chronological:
 4. [**Additional Features (Subcommand Router, Option Validation)**](Additional-Features)
 5. [**Context Menus**](Context-Menus)
 6. [**Command Synchronization**](Command-Synchronization)
+7. [**Nexus.R**](Nexus.R)
 
 #
 
@@ -20,6 +21,7 @@ You can also read about additional features of Nexus:
 - [**Express Way (shard management)**](https://github.com/ShindouMihou/Nexus/wiki/Nexus-Express-Way)
 - [**Inheritance**](https://github.com/ShindouMihou/Nexus/wiki/Inheritance)
 - [**Feather Pagination**](https://github.com/ShindouMihou/Nexus/wiki/Feather-Pagination)
+- [**Nexus.R**](https://github.com/ShindouMihou/Nexus/wiki/Nexus.R)
 
 #
 
