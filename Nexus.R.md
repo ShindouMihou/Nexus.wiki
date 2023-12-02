@@ -205,6 +205,14 @@ As we can see, we are applying the rule of how to pass state to another function
 
 You can then use the component on message commands, User private message or anywhere that Nexus.R can be used and it'll render the same way as any other.
 
+## Derivatives
+
+Nexus.R supports derivating a state's value from another state using the `derive` function. Although, there isn't many use-cases to this, but it can be helpful in some specific scenarios.
+```kotlin
+val number = writable(1) 
+val multiplied = parent.derive { it * 2 }
+```
+
 ## Data Fetching
 
 Nexus.R provides two methods that can be used to render things:
@@ -213,3 +221,30 @@ Nexus.R provides two methods that can be used to render things:
 
 Additionally, you can also simply execute functions under the `R` scope which happens to just be a function. To understand more about the three ways, simply read the example itself which best demonstrates this topic.
 - [`DataFetching.kt`](https://github.com/ShindouMihou/Nexus/blob/master/examples/nexus.r/%5B3%5D_data_fetching/DataFetching.kt)
+
+## Lifetimes
+
+An important part of memory management of Nexus.R is **lifetimes**. Unlike browser frameworks, we have to worry a lot more about the garbage collectibility of objects as our memory usage isn't just per-user, it's a per-bot (or per-node, if scaling via multi-node), which means that we have to clean up memory as soon as possible to prevent an Out Of Memory issue.
+
+In a case such as Nexus.R, a lot of times, we do not know how long this reactivity should last. Do we expect the user to use it again after some time, do we intend to have this message be reactive for as long as the bot live, but if we do that, what about our memory usage? There are a lot of what-ifs when it comes to this, but it is very important if we want to build a cost-effective and efficient bot.
+
+Nexus.R has two destruction mechanisms and those are:
+1. Lifetime
+2. Message Delete
+
+When you have the right intent enabled (`GUILD_MESSAGES` and `PRIVATE_MESSAGES`, not to be confused with `MESSAGE_CONTENT`), Nexus will listen to `MessageDelete` events for the associated message and once it detects that the message associated with Nexus.R is deleted, it will conduct self-destruction.
+
+At the same time, Nexus.R will also start a countdown up until a specific lifetime where the instance will self-destruct. This lifetime can be configured right on the instance that you call `Nexus.R` itself, for example:
+```kotlin
+fun on(event: NexusCommandEvent) {
+  event.R(lifetime = 1.hours) {
+    // todo
+  }
+}
+```
+
+By default, it has a lifetime of an hour, which is more than enough for most users to be already done with the reactivity. If you want to configure it so that it doesn't self-destruct unless you deliberately call for `destroy` to happen, you can use the `Duration.INFINITE` instead which will tell Nexus.R to not schedule a self-destruction.
+
+A self-destruction is Nexus.R's way of clearing all references to it and its children. It will unsubscribe all states associated with it, remove all listeners associated, empty the `React.Component`s associated, and throw `Nexus.R` into a practically clean state that allows it to be garbage-collectible. As such, this self-destruction must happen.
+
+As stated earlier, you can also call `destroy` yourself which will initiate the self-destruction process. This is recommended when you know a specific moment where you can freely self-destruct, this also allows you to free memory even earlier.
