@@ -5,7 +5,6 @@ To get started with Nexus, we recommend reading the following in chronological:
 4. [**Additional Features (Subcommand Router, Option Validation)**](Additional-Features)
 5. [**Context Menus**](Context-Menus)
 6. [**Command Synchronization**](Command-Synchronization)
-7. [**Nexus.R**](Nexus.R)
 
 #
 
